@@ -92,20 +92,20 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
 .timer-card.is-stuck{padding:10px 12px}
 .timer-card.is-stuck .timer-presets,.timer-card.is-stuck .timer-sub{display:none}
 .timer-card.is-stuck .card-hdr{margin-bottom:4px}
-.timer-card.is-stuck .timer-box{padding:8px 10px;margin-bottom:0;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.timer-card.is-stuck .timer-top{margin-bottom:0;flex:1}
-.timer-card.is-stuck .timer-clock{font-size:26px}
-.timer-card.is-stuck .timer-ctrl{flex:none}
-.timer-card.is-stuck .timer-ctrl button{min-height:36px;padding:6px 10px;font-size:13px}
-.timer-box{background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:4px}
-.timer-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
-.timer-clock{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--ac);line-height:1.1}
-.timer-badge{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:4px 8px;border-radius:8px;background:var(--acbg);color:var(--ac)}
+/* Fixierter (Sticky) Workout-Timer ohne Layout-Sprung beim Scrollen */
+.timer-card{position:sticky;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:40;box-shadow:0 4px 16px rgba(0,0,0,.09);padding:10px 12px}
+.timer-card .card-hdr{margin-bottom:6px}
+.timer-presets{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.timer-presets button.sm{padding:4px 8px;min-height:28px;font-size:12px;border-radius:8px}
+.timer-box{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:8px 10px;margin-bottom:0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.timer-main{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.timer-clock{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--ac);line-height:1}
+.timer-meta{min-width:0;flex:1}
+.timer-badge{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 7px;border-radius:6px;background:var(--acbg);color:var(--ac)}
 .timer-badge.rest{background:var(--dim);color:var(--mut)}
-.timer-sub{font-size:13px;color:var(--mut);margin:2px 0 10px}
-.timer-presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.timer-ctrl{display:flex;gap:8px;align-items:center}
-.timer-ctrl button{flex:1}
+.timer-sub{font-size:12px;color:var(--mut);margin:3px 0 0;line-height:1.25}
+.timer-ctrl{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.timer-ctrl button{min-height:36px;padding:6px 11px;font-size:13px;border-radius:10px}
 
 /* Stats Grid */
 .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
@@ -176,11 +176,13 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
     </div>
     <div class="timer-presets" id="timerPresets"></div>
     <div class="timer-box">
-      <div class="timer-top">
+      <div class="timer-main">
         <div class="timer-clock" id="tClock">10:00</div>
-        <span class="timer-badge" id="tBadge">Bereit</span>
+        <div class="timer-meta">
+          <span class="timer-badge" id="tBadge">Bereit</span>
+          <div class="timer-sub" id="tInfo">10 Min. Skill-Block: 3 Runden à 3 Min. + 1 Min. Puffer</div>
+        </div>
       </div>
-      <div class="timer-sub" id="tInfo">10 Min. Skill-Block: 3 Runden à 3 Min. + 1 Min. Puffer</div>
       <div class="timer-ctrl">
         <button class="sel" id="tStart">Start</button>
         <button id="tReset">Reset</button>
@@ -522,16 +524,6 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
     el.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2600);
-  }
-
-  /* Sticky Timer Observer: kompakte Leiste beim Scrollen */
-  function initStickyTimer(){
-    var card = $("timerCard");
-    if (!card) return;
-    window.addEventListener("scroll", function(){
-      var rect = card.getBoundingClientRect();
-      card.classList.toggle("is-stuck", rect.top <= 12 && window.scrollY > 140);
-    }, {passive: true});
   }
 
   /* Theme-Steuerung */
@@ -1812,7 +1804,6 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
   if (st.draftNote && !$("note").value) {
     $("note").value = st.draftNote;
   }
-  initStickyTimer();
   applyTheme();
   renderTimer();
   draw();
