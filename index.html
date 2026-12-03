@@ -26,7 +26,7 @@ h1{font-size:26px;margin:4px 0 0}
 .date{color:var(--mut);margin:0;text-transform:capitalize}
 .icon-btn{padding:8px 12px;min-height:40px;font-size:14px;border-radius:12px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:0 0 12px}
-.card-hdr{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px}
+.card-hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px;flex-wrap:wrap}
 .card-hdr h2{margin:0}
 h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 8px;font-weight:600}
 .row{display:flex;gap:8px;flex-wrap:wrap}
@@ -47,19 +47,19 @@ button.warn{background:var(--warnbg);border-color:var(--warn);color:var(--warn)}
 .blk:first-of-type{border-top:0;padding-top:4px}
 .blk:last-of-type{padding-bottom:4px}
 .blk.off{opacity:.42}
-.min{min-width:50px;font-weight:700;color:var(--ac);font-size:15px}
+.min{min-width:52px;font-weight:700;color:var(--ac);font-size:15px}
 .blk-body{flex:1;min-width:0}
 .blk b{display:block;margin-bottom:2px}
 .blk span{color:var(--mut);font-size:15px;display:block}
 .skill-list{margin:6px 0 0;padding-left:18px;color:var(--mut);font-size:14px}
 .skill-list li{margin-bottom:4px}
 .skill-list strong{color:var(--tx);font-weight:600}
-.hint-pill{display:inline-block;background:var(--acbg);color:var(--ac);font-size:12px;font-weight:600;padding:3px 8px;border-radius:8px;margin-top:6px}
+.hint-pill{display:inline-block;background:var(--acbg);color:var(--ac);font-size:12px;font-weight:600;padding:3px 8px;border-radius:8px;margin-top:6px;margin-right:4px}
 .last-note{background:var(--dim);border-left:3px solid var(--ac);border-radius:8px;padding:7px 10px;margin-top:8px;font-size:14px;color:var(--tx)}
 .last-note small{color:var(--mut);display:block;font-size:12px;margin-bottom:2px}
 .fmt{background:var(--acbg);border-radius:12px;padding:10px 12px;margin-top:8px;color:var(--tx)}
 .fmt b{color:var(--ac);margin-bottom:4px}
-.fmt small{display:block;color:var(--mut);margin-top:4px;font-size:13px}
+.fmt small{display:block;color:var(--mut);margin-top:6px;font-size:13px}
 .bonus-info{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px}
 .bonus-info b{color:var(--ac);display:block;margin-bottom:4px}
 .feel button{flex:1;padding:10px 0}
@@ -72,6 +72,12 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
 .day-tweak{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-top:8px}
 .day-tweak-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
 @media (max-width:420px){.day-tweak-row{grid-template-columns:1fr}}
+.ampel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.ampel button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px;font-size:13px;line-height:1.25}
+.ampel button small{font-size:11px;color:var(--mut);font-weight:400}
+.ampel button.sel small{color:var(--ac)}
+.rule-banner{background:var(--acbg);border:1px solid var(--ac);color:var(--tx);border-radius:12px;padding:8px 10px;margin-top:8px;font-size:13px}
+.rule-banner b{color:var(--ac)}
 .sync-badges{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .sync-pill{font-size:12px;font-weight:600;padding:3px 8px;border-radius:8px;background:var(--dim);color:var(--mut)}
 .sync-pill.ok{background:var(--acbg);color:var(--ac)}
@@ -81,7 +87,7 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
 .log small{color:var(--mut)}
 .link{background:none;border:0;color:var(--mut);padding:6px 0;min-height:36px;text-decoration:underline;font-size:14px}
 
-/* Timer UI */
+/* Fixierter (Sticky) Workout-Timer */
 .timer-card{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:40;box-shadow:0 6px 20px rgba(0,0,0,.08);transition:padding .2s}
 .timer-card.is-stuck{padding:10px 12px}
 .timer-card.is-stuck .timer-presets,.timer-card.is-stuck .timer-sub{display:none}
@@ -92,19 +98,70 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
 .timer-card.is-stuck .timer-ctrl{flex:none}
 .timer-card.is-stuck .timer-ctrl button{min-height:36px;padding:6px 10px;font-size:13px}
 .timer-box{background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:4px}
-/* ... existing code ... -->
-  <!-- Trainingsauswahl (Rotation: UK-Skill -> OK-Skill -> GK-Spiel) -->
+.timer-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.timer-clock{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--ac);line-height:1.1}
+.timer-badge{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:4px 8px;border-radius:8px;background:var(--acbg);color:var(--ac)}
+.timer-badge.rest{background:var(--dim);color:var(--mut)}
+.timer-sub{font-size:13px;color:var(--mut);margin:2px 0 10px}
+.timer-presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.timer-ctrl{display:flex;gap:8px;align-items:center}
+.timer-ctrl button{flex:1}
+
+/* Stats Grid */
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.stat-box{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px;text-align:center}
+.stat-val{font-size:20px;font-weight:700;color:var(--ac);display:block}
+.stat-lbl{font-size:12px;color:var(--mut)}
+.bar-wrap{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--dim);gap:2px}
+.bar-seg{height:100%;transition:width .3s}
+
+/* Toast Banner */
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:100;box-shadow:0 6px 20px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+
+/* Editor Details */
+.ed-sec{border-top:1px solid var(--bd);padding-top:10px;margin-top:10px}
+.ed-sec:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.ed-lbl{font-size:13px;font-weight:600;color:var(--mut);display:block;margin-top:6px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <!-- Kopfzeile mit Datum und Theme-Toggle -->
+  <div class="hdr">
+    <div>
+      <h1>Nordstern: Heute</h1>
+      <p class="date" id="date"></p>
+    </div>
+    <button class="icon-btn" id="themeBtn" aria-label="Farbschema wechseln">Theme: Auto</button>
+  </div>
+
+  <!-- Wochenfortschritt & Streak -->
   <div class="card">
-    <h2>Dran ist (Rotation)</h2>
+    <div class="card-hdr">
+      <h2>Diese Woche</h2>
+      <span class="sub" id="streakBadge"></span>
+    </div>
+    <div class="dots" id="dots"></div>
+    <p class="sub" id="wk" style="margin-top:8px"></p>
+  </div>
+
+  <!-- Trainingsauswahl (Rotation: OK-Spiel -> UK-Spiel -> GK-Spiel) -->
+  <div class="card">
+    <h2>Dran ist (Spiel-Rotation)</h2>
     <p class="big" id="next"></p>
     <p class="sub" id="nextsub"></p>
     <div class="row" id="types" style="margin-top:10px"></div>
+    <div id="streakRuleBanner" class="rule-banner hidden"></div>
   </div>
 
-  <!-- Zeitfenster -->
+  <!-- Ampel vor dem Ritual & Zeitfenster -->
   <div class="card">
-    <h2>Wie viel Zeit?</h2>
-    <div class="seg" id="sizes"></div>
+    <h2>Ampel vor dem Ritual &amp; Zeit</h2>
+    <p class="sub" style="font-size:13px">Wie fühlt sich dein Körper heute an?</p>
+    <div class="ampel" id="ampel"></div>
+    <div class="seg" id="sizes" style="margin-top:10px"></div>
     <p class="sub" id="sizeHint" style="margin-top:8px;font-size:13px"></p>
   </div>
 
@@ -123,7 +180,7 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
         <div class="timer-clock" id="tClock">10:00</div>
         <span class="timer-badge" id="tBadge">Bereit</span>
       </div>
-      <div class="timer-sub" id="tInfo">10 Min. Fokus-Skill frei üben (kein Satzzählen)</div>
+      <div class="timer-sub" id="tInfo">10 Min. Skill-Block: 3 Runden à 3 Min. + 1 Min. Puffer</div>
       <div class="timer-ctrl">
         <button class="sel" id="tStart">Start</button>
         <button id="tReset">Reset</button>
@@ -158,7 +215,7 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
     <!-- Schnell-Bausteine für die 3 Logbuch-Zeilen -->
     <div class="chips" id="noteChips"></div>
 
-    <textarea id="note" class="log-area" rows="9" placeholder="Zeile 1 (Skill-Stand):&#10;z.B. Pistol 4 kg 3×4/Bein (5s unten), Wand-Handstand 3×20s&#10;&#10;Zeile 2 (Spiel-Ergebnis / Rekord):&#10;z.B. AMRAP 4 Runden + 3 Klimmzüge&#10;&#10;Zeile 3 (Beobachtung / Körpergefühl):&#10;z.B. Linkes Sprunggelenk heute deutlich freier, Schultern stabil"></textarea>
+    <textarea id="note" class="log-area" rows="9" placeholder="Zeile 1 (Skill-Stand):&#10;z.B. Pistol 3×3/Bein (5s unten), Wand-Handstand 2×20s&#10;&#10;Zeile 2 (Spiel-Ergebnis / Rekord):&#10;z.B. AMRAP 4 Runden + 3 Klimmzüge&#10;&#10;Zeile 3 (Beobachtung / Körpergefühl):&#10;z.B. Linkes Sprunggelenk heute deutlich freier, Schultern stabil"></textarea>
     <div class="row" style="margin-top:6px">
       <button class="pri" id="done">Einheit abhaken &amp; übertragen</button>
     </div>
@@ -205,7 +262,7 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
     <!-- GitHub Auto-Sync Konfiguration -->
     <div id="ghBox" class="hidden" style="margin-bottom:12px;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--bd)">
       <b>Automatisch in GitHub-Markdown schreiben</b>
-      <p class="sub" style="font-size:13px;margin:4px 0 8px">Jedes abgehakte Training wird automatisch als neuer Abschnitt an deine Datei im Repository angehängt (und ist dort direkt einseh- und bearbeitbar).</p>
+      <p class="sub" style="font-size:13px;margin:4px 0 8px">Jedes abgehakte Training wird automatisch als neuer Abschnitt an deine Datei im Repository angehängt.</p>
       <label class="ed-lbl">Repository (Benutzername/Repo-Name)</label>
       <input type="text" id="ghRepo" placeholder="z.B. dein-name/nordstern-training">
       <div class="day-tweak-row">
@@ -250,17 +307,17 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
 
 <script>
 (function(){
-  /* Neuer Storage-Key für Nordstern Stand 06.11.2026 mit automatischer Log-Migration */
-  var KEY = "nordstern-v4";
-  var OLD_KEYS = ["nordstern-v3", "nordstern-v2", "nordstern-v1"];
+  /* Storage-Key für Nordstern Stand 24.11.2026 mit automatischer Log- & Sync-Migration */
+  var KEY = "nordstern-v5";
+  var OLD_KEYS = ["nordstern-v4", "nordstern-v3", "nordstern-v2", "nordstern-v1"];
 
-  /* Rotation: Unterkörper-Skill -> Oberkörper-Skill -> Ganzkörper-Spiel */
+  /* Rotation nur fürs Spiel: Oberkörper-Spiel -> Unterkörper-Spiel -> Ganzkörper-Spiel */
   var TYPES = {
-    uk: "Unterkörper-Skill",
-    ok: "Oberkörper-Skill",
+    ok: "Oberkörper-Spiel",
+    uk: "Unterkörper-Spiel",
     gk: "Ganzkörper-Spiel"
   };
-  var ORDER = ["uk", "ok", "gk"];
+  var ORDER = ["ok", "uk", "gk"];
 
   var BONUS = {
     flow: "Flow und Mobilität",
@@ -270,13 +327,13 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
 
   var BONUS_GUIDE = {
     flow: {
-      title: "Flow und Mobilität (ca. 20–30 Min., Fluss mit Musik)",
+      title: "Flow und Mobilität (20–30 Min., Fluss mit Musik)",
       items: [
         "Basis-CARs 3 Min. (Nacken, Schultern, Wirbelsäule, Hüften)",
-        "90/90 Hip Switches 2 × 8 mit 5 Sek. Isometrie am Endpunkt",
-        "Tiefe Hocke 3 Min. insgesamt mit Gewichtsverlagerung & Knie über die Zehen",
-        "Thread the Needle 5–8 pro Seite & Band-Dislocations 2 × 12",
-        "Dead Hangs 3 × 30–60 Sek. mit langer Ausatmung (4 Sek. ein, 6–8 Sek. aus)",
+        "90/90 Hip Switches: 2 × 8 mit 5 Sek. Isometrie am Endpunkt",
+        "Tiefe Hocke: 2–3 Min. insgesamt mit Gewichtsverlagerung & Knie über die Zehen",
+        "Thread the Needle (5–8 pro Seite) & Band-Dislocations (2 × 12)",
+        "Dead Hangs: 3 × 30–60 Sek. mit langer Ausatmung (4 Sek. ein, 6–8 Sek. aus)",
         "Abschluss: 2 Min. 90/90-Lagerung auf dem Rücken"
       ]
     },
@@ -299,61 +356,49 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
     }
   };
 
-  /* Standard-Trainingsdaten nach Nordstern Stand 06.11.2026 (ohne feste kg-Werte im Text) */
+  /* Standard-Trainingsdaten nach Nordstern Stand 24.11.2026 (übersichtliche Listen, keine festen kg-Werte im Text) */
   var DEFAULT_DATA = {
-    ritual: {
-      uk: [
-        "90/90 Hip Switches: 1 × 8",
-        "Hüft- und Knie-CARs: je 3 langsame Rotationen",
-        "Tiefe Hocke: 45 Sek. halten"
-      ],
-      ok: [
-        "Katze-Kuh und Schulter-CARs: 5–8 Wdh.",
-        "Band Pull-Aparts: 1 × 15",
-        "Scapular Pull-ups: 1 × 6–8"
-      ],
-      gk: [
-        "Wahlweise Ritual Unterkörper (90/90 Hip Switches, Hüft-/Knie-CARs, 45 Sek. Hocke)",
-        "Oder Ritual Oberkörper (Katze-Kuh, Schulter-CARs, Band Pull-Aparts, Scapular Pull-ups)"
-      ]
-    },
-    skill: {
-      uk: [
-        "Pistol Squat mit heutigem Gegengewicht: 3 Sek. absenken, 5–10 Sek. am tiefsten Punkt halten, 3–5 Wdh. pro Bein",
-        "Abbau-Regel: Eine Stufe leichter, sobald 5 saubere Wdh. pro Bein klappen",
-        "Sissy Squats mit Hilfe: 1 Satz zum Schluss (Hilfe Stück für Stück verringern)",
-        "Wadenheben einbeinig (Tempo 5-1-X) am Ende für die Achillessehne"
-      ],
-      ok: [
-        "Pike Push-ups (Füße am Boden, Ziel 8 saubere Wdh., danach Füße +10 cm erhöhen)",
-        "Wand-Handstand (Bauch zur Wand): halten, Ziel 30 Sek., Schultern aktiv nach oben schieben",
-        "Negative Handstand-Liegestütze: 3 Sek. langsam absenken, dann ausruhen",
-        "Zusatz (Zugskill): Strikte Klimmzüge (2 × 3–4) oder Tuck Front Lever Hold an den Ringen (3 × 8–10 Sek.)"
-      ],
-      gk: [
-        "Freie Wahl nach Lust: Pistol Squat (mit heutigem Gegengewicht) oder Handstand-Linie",
-        "Fokus auf saubere Technik, kein Satzzählen"
-      ]
-    },
+    ritual: [
+      "Unterkörper (~2,5 Min.): 90/90 Hip Switches (1 × 8)",
+      "Unterkörper: Hüft- und Knie-CARs (je 3 langsame Rotationen)",
+      "Unterkörper: Tiefe Hocke (45 Sek. halten)",
+      "Oberkörper (~2,5 Min.): Katze-Kuh und Schulter-CARs (5–8 Wdh.)",
+      "Oberkörper: Band Pull-Aparts (1 × 15)",
+      "Oberkörper: Scapular Pull-ups (1 × 6–8)"
+    ],
+    skillPistol: [
+      "Pistol Squat (mit heutigem Gegengewicht): 3 Sek. absenken, 5–10 Sek. am tiefsten Punkt halten, 2–4 saubere Wdh. pro Bein",
+      "Immer mit Reserve (1–2 Wdh. im Tank, nie Muskelversagen)",
+      "Abbau-Regel: Eine Stufe leichter, sobald 5 saubere Wdh. pro Bein klappen",
+      "Optional in Runde 3 / Puffer: Sissy Squats mit Hilfe (am UK-Tag weglassen)"
+    ],
+    skillHandstand: [
+      "Wechsel von Durchgang zu Durchgang zwischen diesen drei Übungen:",
+      "Pike Push-ups: 3–5 Wdh. (Ziel 8 saubere Wdh., erst danach Füße +10 cm erhöhen)",
+      "Wand-Handstand (Bauch zur Wand): 15–20 Sek. halten (Ziel 30 Sek., Schultern aktiv nach oben schieben)",
+      "Negative Handstand-Liegestütze: 2 Wdh., 3 Sek. langsam absenken (am OK-Tag weglassen)"
+    ],
     end: {
+      ok: [
+        "Thread the Needle: ca. 60 Sek. pro Seite (Fokus nach OK-Spiel)",
+        "Chin Tucks für Nacken & Schultergürtel",
+        "Halbkniender Hüftbeuger-Stretch & Pigeon oder 90/90 (je ca. 60 Sek./Seite)",
+        "Bei Rückenbedarf: 2–3 Min. 90/90-Lagerung auf dem Rücken mit tiefer Bauchatmung"
+      ],
       uk: [
         "Halbkniender Hüftbeuger-Stretch: ca. 60 Sek. pro Seite",
         "Pigeon oder 90/90-Lagerung auf dem Rücken: 2–3 Min. mit tiefer Bauchatmung",
         "Thread the Needle: ca. 60 Sek. pro Seite"
       ],
-      ok: [
-        "Thread the Needle: ca. 60 Sek. pro Seite",
-        "Chin Tucks für Nacken & Schultergürtel",
-        "Halbkniender Hüftbeuger-Stretch & bei Bedarf 2–3 Min. 90/90-Lagerung"
-      ],
       gk: [
         "Halbkniender Hüftbeuger-Stretch, Pigeon oder 90/90 (je ca. 60 Sek./Seite)",
-        "Thread the Needle & bei Rückenbedarf 2–3 Min. 90/90-Lagerung"
+        "Thread the Needle (ca. 60 Sek./Seite)",
+        "Bei Rückenbedarf: 2–3 Min. 90/90-Lagerung auf dem Rücken"
       ]
     }
   };
 
-  /* Abschnitt 11: Spiel-Formate als Oberkörper-, Unterkörper- und Ganzkörper-Version (als strukturierte Listen) */
+  /* Abschnitt 11: Spiel-Formate als Oberkörper-, Unterkörper- und Ganzkörper-Version */
   var DEFAULT_F = [
     ["EMOM", "10 Min., drei Stationen im Kreis, Minute 10 frei",
       {ok:["Min. 1: 4 Klimmzüge", "Min. 2: 5 Dips (mit Band nach Bedarf)", "Min. 3: 8 Pallof Press pro Seite"],
@@ -383,7 +428,7 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
 
   function clone(obj){ return JSON.parse(JSON.stringify(obj)); }
 
-  /* State laden + automatische Migration älterer Logs */
+  /* State laden + automatische Migration älterer Versionen */
   var st = {
     log: [],
     theme: "auto",
@@ -424,9 +469,12 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
       if (p && typeof p.sound === "boolean") st.sound = p.sound;
       if (p && typeof p.autoGdoc === "boolean") st.autoGdoc = p.autoGdoc;
       if (p && typeof p.draftNote === "string") st.draftNote = p.draftNote;
-      /* customData nur übernehmen, wenn es bereits das v4-Listenformat besitzt */
-      if (p && p.customData && p.customData.ritual && Array.isArray(p.customData.ritual.uk)) st.customData = p.customData;
-      if (p && Array.isArray(p.customF) && p.customF[0] && Array.isArray(p.customF[0][2].uk)) st.customF = p.customF;
+      if (p && p.customData && Array.isArray(p.customData.ritual) && Array.isArray(p.customData.skillPistol)) {
+        st.customData = p.customData;
+      }
+      if (p && Array.isArray(p.customF) && p.customF[0] && Array.isArray(p.customF[0][2].ok)) {
+        st.customF = p.customF;
+      }
       if (p && p.dayCfg) {
         st.dayCfg.pistolWeight = p.dayCfg.pistolWeight || "4 kg";
         st.dayCfg.hsFocus = p.dayCfg.hsFocus || "Pike, Wand-Handstand & Negative";
@@ -521,12 +569,34 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
   function weekStart(){ return weekStartFromDate(new Date()); }
   function core(){ return st.log.filter(function(e){ return ORDER.indexOf(e.t) > -1; }); }
 
-  /* Rotation: Unterkörper-Skill -> Oberkörper-Skill -> Ganzkörper-Spiel */
+  /* Rotation: Oberkörper-Spiel -> Unterkörper-Spiel -> Ganzkörper-Spiel */
   function nextType(){
     var c = core();
-    if (!c.length) return "uk";
+    if (!c.length) return "ok";
     var i = ORDER.indexOf(c[c.length - 1].t);
     return ORDER[(i + 1) % 3];
+  }
+
+  /* Prüft, ob gestern eine Kerneinheit absolviert wurde (für leichtes GK-Spiel) */
+  function trainedYesterday(){
+    var y = new Date();
+    y.setDate(y.getDate() - 1);
+    var yk = dk(y);
+    return core().some(function(e){ return e.d === yk; });
+  }
+
+  /* Zählt aufeinanderfolgende Trainingstage bis heute/gestern */
+  function consecutiveCoreDays(){
+    var dates = {};
+    core().forEach(function(e){ dates[e.d] = true; });
+    var count = 0;
+    var d = new Date();
+    if (!dates[dk(d)]) d.setDate(d.getDate() - 1);
+    while (dates[dk(d)]) {
+      count++;
+      d.setDate(d.getDate() - 1);
+    }
+    return count;
   }
 
   function calcWeekStreak(){
@@ -689,7 +759,17 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
       timer.sec--;
       var elapsed = timer.total - timer.sec;
 
-      if (timer.mode === "emom") {
+      if (timer.mode === "skill" && timer.total === 600) {
+        /* 3 Runden à 3 Min. (180s) + 1 Min. Puffer */
+        if (elapsed === 180 || elapsed === 360 || elapsed === 540) {
+          beep(784, 0.18, "triangle", 0);
+          beep(1046, 0.25, "triangle", 0.18);
+        } else if (elapsed === 177 || elapsed === 178 || elapsed === 179 ||
+                   elapsed === 357 || elapsed === 358 || elapsed === 359 ||
+                   elapsed === 537 || elapsed === 538 || elapsed === 539) {
+          beep(440, 0.07, "sine", 0);
+        }
+      } else if (timer.mode === "emom") {
         var remInMin = 60 - (elapsed % 60);
         if (remInMin <= 3 && remInMin > 0) beep(440, 0.07, "sine", 0);
         if (elapsed > 0 && elapsed % 60 === 0) {
@@ -736,8 +816,17 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
     lapBtn.classList.add("hidden");
 
     if (timer.mode === "skill") {
-      badge.textContent = timer.running ? "Läuft" : "Fokus-Skill";
-      info.textContent = (size === 10 ? "5 Min." : "10 Min.") + " Fokus-Skill frei üben (kein Satzzählen)";
+      if (size === 10) {
+        badge.textContent = timer.running ? "Mini-Skill" : "5 Min. Skill";
+        info.textContent = "5 Min. Mini-Version: 1–2 Pistol- im Wechsel mit 1–2 Handstand-Durchgängen";
+      } else {
+        var elapsedS = timer.total - timer.sec;
+        var rIdx = elapsedS < 180 ? 1 : (elapsedS < 360 ? 2 : (elapsedS < 540 ? 3 : 4));
+        badge.textContent = rIdx <= 3 ? ("Runde " + rIdx + "/3") : "Puffer (1m)";
+        info.textContent = rIdx <= 3
+          ? "3 Runden à 3 Min. (Pistol & Handstand im Wechsel) – Signal alle 3 Min."
+          : "Letzte Minute (Puffer): Frische Übung wiederholen oder Pause verlängern";
+      }
     } else if (timer.mode === "hold45") {
       badge.textContent = timer.running ? "Läuft" : "Countdown";
       info.textContent = "45 Sek. für tiefe Hocke im Ritual oder Stretches";
@@ -810,6 +899,7 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
   /* Hauptzustand der Ansicht */
   var cur = nextType();
   var size = 30;
+  var ampel = "green";
   var feel = 0;
   var fmt = null;
   var rerollsLeft = 1;
@@ -838,30 +928,30 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
     var F = getF();
     var h = "";
 
-    /* 1. Ritual (5 Min. - passend zur Einheit als Aufzählung) */
-    var ritualTitle = cur === "uk" ? "Ritual Unterkörper" : (cur === "ok" ? "Ritual Oberkörper" : "Ritual (UK oder OK)");
-    h += blk("5 Min.", ritualTitle, "", false, renderBulletList(DATA.ritual[cur]));
+    /* 1. Ritual (5 Min. - immer beides: UK ~2,5 Min. & OK ~2,5 Min.) */
+    h += blk("5 Min.", "Ritual (immer beides, je ~2,5 Min.)", "", false, renderBulletList(DATA.ritual));
 
-    /* 2. Skill (10 Min. bzw. 5 Min. Mini-Version - Fokus-Skill der Einheit) */
+    /* 2. Skill (10 Min. bzw. 5 Min. Mini-Version - beide Skills im Wechsel) */
     var last = lastEntryForType(cur);
     var lastHtml = "";
     if (last && (last.n || last.g || last.pistol)) {
       var dtStr = new Date(last.d + "T12:00:00").toLocaleDateString("de-DE", {day:"numeric", month:"numeric"});
       var infoParts = [];
-      if (last.pistol && cur !== "ok") infoParts.push("Gegengewicht: " + esc(last.pistol));
+      if (last.pistol) infoParts.push("Gegengewicht: " + esc(last.pistol));
       if (last.n) infoParts.push(esc(last.n));
       if (last.g) infoParts.push("Gefühl " + last.g + "/5");
       lastHtml = '<div class="last-note"><small>Zuletzt am ' + dtStr + ' (' + esc(TYPES[last.t] || last.t) + '):</small><span style="white-space:pre-line;color:var(--tx)">' + infoParts.join(" · ") + '</span></div>';
     }
 
-    var activeBadge = "";
-    if (cur === "uk") {
-      activeBadge = '<div class="hint-pill">Heutiges Pistol-Gegengewicht: ' + esc(st.dayCfg.pistolWeight) + '</div>';
-    } else if (cur === "ok") {
-      activeBadge = '<div class="hint-pill">Handstand-Fokus: ' + esc(st.dayCfg.hsFocus) + '</div>';
-    } else {
-      activeBadge = '<div class="hint-pill">Pistol-Gegengewicht: ' + esc(st.dayCfg.pistolWeight) + ' · Handstand: ' + esc(st.dayCfg.hsFocus) + '</div>';
-    }
+    var splitText = cur === "ok"
+      ? "Verteilung heute (OK-Spiel): Pistol 3 Durchgänge · Handstand 1–2 Durchgänge"
+      : (cur === "uk"
+        ? "Verteilung heute (UK-Spiel): Pistol 1–2 Durchgänge · Handstand 3 Durchgänge"
+        : "Verteilung heute (GK-Spiel): Pistol 2–3 Durchgänge · Handstand 2–3 Durchgänge");
+
+    var activeBadge =
+      '<div class="hint-pill">' + esc(splitText) + '</div>' +
+      '<div class="hint-pill">Pistol-Gegengewicht: ' + esc(st.dayCfg.pistolWeight) + ' · Handstand: ' + esc(st.dayCfg.hsFocus) + '</div>';
 
     var tweakHtml =
       '<div style="margin-top:8px">' +
@@ -900,39 +990,44 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
         '</div>';
     }
 
-    var skillItems = DATA.skill[cur].slice();
-    if (st.dayCfg.noteAddon) {
-      skillItems.push("Heute angepasst: " + st.dayCfg.noteAddon);
-    }
-
-    var skillTitle = cur === "uk"
-      ? "Skill: Freier Pistol Squat"
-      : (cur === "ok" ? "Skill: Handstand-Linie & Zug" : "Skill: Freie Wahl");
+    var pistolBlock = '<div style="margin-top:8px"><strong style="font-size:14px">Unterkörper – Pistol Squat (' + (cur === "ok" ? "3×" : (cur === "uk" ? "1–2×" : "2–3×")) + ')</strong>' + renderBulletList(DATA.skillPistol) + '</div>';
+    var hsBlock = '<div style="margin-top:8px"><strong style="font-size:14px">Oberkörper – Handstand-Linie (' + (cur === "uk" ? "3×" : (cur === "ok" ? "1–2×" : "2–3×")) + ')</strong>' + renderBulletList(DATA.skillHandstand) + '</div>';
+    var addonBlock = st.dayCfg.noteAddon ? '<div class="hint-pill" style="margin-top:8px">Heute angepasst: ' + esc(st.dayCfg.noteAddon) + '</div>' : '';
 
     h += blk(
       size === 10 ? "5 Min." : "10 Min.",
-      skillTitle,
-      size === 10 ? "Mini-Version (5 Min.), frei üben, kein Satzzählen." : "Ein Fokus-Skill, frei üben, kein Satzzählen.",
+      "Skill (beide im Wechsel, 3 Runden à 3 Min. + 1 Min. Puffer)",
+      size === 10
+        ? "Mini-Version: 1–2 Pistol-Durchgänge im Wechsel mit 1–2 Handstand-Durchgängen."
+        : "Während ein Skill ruht, arbeitet der andere (~1,5–2 Min. Pause pro Skill). Immer 1–2 Wdh. Reserve lassen.",
       false,
-      activeBadge + renderBulletList(skillItems) + tweakHtml + lastHtml
+      activeBadge + pistolBlock + hsBlock + addonBlock + tweakHtml + lastHtml
     );
 
     /* 3. Spiel (10 Min. oder 5 Min. bei 20-Min.-Größe) */
     var sp = size >= 20;
     var half = size === 20;
+    var lightGkOnly = (cur === "gk" && trainedYesterday());
+    var allowedIdx = lightGkOnly ? [2, 4, 5] : [0, 1, 2, 3, 4, 5];
+
     var extra = "";
     if (sp) {
       var rerollLabel = (fmt === null)
-        ? "Format würfeln"
+        ? (lightGkOnly ? "Leichtes Format würfeln (3/5/6)" : "Format würfeln")
         : (rerollsLeft > 0 ? "Neu würfeln (1× frei)" : "Neu würfeln (verbraucht)");
       var fmtSelect = '<select id="pickFmt" style="max-width:220px;margin:0;padding:8px 10px;min-height:44px">' +
         '<option value="">Oder direkt wählen…</option>' +
         F.map(function(item, idx){
-          return '<option value="' + idx + '"' + (fmt === idx ? ' selected' : '') + '>' + (idx + 1) + '. ' + esc(item[0]) + '</option>';
+          var tag = (lightGkOnly && allowedIdx.indexOf(idx) === -1) ? " (hart)" : "";
+          return '<option value="' + idx + '"' + (fmt === idx ? ' selected' : '') + '>' + (idx + 1) + '. ' + esc(item[0]) + tag + '</option>';
         }).join("") +
       '</select>';
 
-      extra = '<div class="fmt">' +
+      var lightNote = lightGkOnly
+        ? '<div class="rule-banner" style="margin-bottom:8px"><b>Folgetag erkannt:</b> Da du gestern trainiert hast, würfelt das Ganzkörper-Spiel automatisch nur Format 3 (Flow), 5 (Core-Flow) oder 6 (Parcours).</div>'
+        : '';
+
+      extra = lightNote + '<div class="fmt">' +
         (fmt !== null
           ? '<b>Format ' + (fmt + 1) + ': ' + esc(F[fmt][0]) + '</b>' + renderBulletList(F[fmt][2][cur]) + '<small>' + esc(F[fmt][1]) + (half ? ' · nur die ersten 5 Min.' : '') + '</small>'
           : 'Noch kein Format gewählt (Uhr gibt den Takt, Rekord zählen).') +
@@ -952,7 +1047,7 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
       extra
     );
 
-    /* 4. Abschluss (5 Min. - als übersichtliche Aufzählung) */
+    /* 4. Abschluss (5 Min.) */
     h += blk(
       size === 30 ? "5 Min." : "–",
       "Abschluss & Logbuch",
@@ -1021,8 +1116,9 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
       r.onclick = function(){
         if (fmt !== null && rerollsLeft <= 0) return;
         if (fmt !== null) rerollsLeft--;
+        var pool = allowedIdx.filter(function(i){ return i < F.length; });
         var x;
-        do { x = Math.floor(Math.random() * F.length); } while (x === fmt && F.length > 1);
+        do { x = pool[Math.floor(Math.random() * pool.length)]; } while (x === fmt && pool.length > 1);
         applyFormatSelection(x);
       };
     }
@@ -1048,10 +1144,11 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
 
     var DATA = getData();
     var F = getF();
-    var html = '<div class="ed-sec"><b>Übungen für ' + esc(TYPES[cur]) + ' (eine Übung pro Zeile)</b>' +
-      '<label class="ed-lbl">Ritual (5 Min.)</label><textarea id="edRitual">' + esc(DATA.ritual[cur].join("\n")) + '</textarea>' +
-      '<label class="ed-lbl">Skill-Block</label><textarea id="edSkill">' + esc(DATA.skill[cur].join("\n")) + '</textarea>' +
-      '<label class="ed-lbl">Abschluss (5 Min.)</label><textarea id="edEnd">' + esc(DATA.end[cur].join("\n")) + '</textarea></div>';
+    var html = '<div class="ed-sec"><b>Übungen (eine Übung pro Zeile)</b>' +
+      '<label class="ed-lbl">Ritual (5 Min., UK + OK)</label><textarea id="edRitual">' + esc(DATA.ritual.join("\n")) + '</textarea>' +
+      '<label class="ed-lbl">Skill: Pistol Squat</label><textarea id="edSkillP">' + esc(DATA.skillPistol.join("\n")) + '</textarea>' +
+      '<label class="ed-lbl">Skill: Handstand-Linie</label><textarea id="edSkillH">' + esc(DATA.skillHandstand.join("\n")) + '</textarea>' +
+      '<label class="ed-lbl">Abschluss (' + esc(TYPES[cur]) + ')</label><textarea id="edEnd">' + esc(DATA.end[cur].join("\n")) + '</textarea></div>';
 
     if (fmt !== null) {
       html += '<div class="ed-sec"><b>Format ' + (fmt + 1) + ': ' + esc(F[fmt][0]) + ' (' + esc(TYPES[cur]) + ')</b>' +
@@ -1073,8 +1170,9 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
 
     $("edSave").onclick = function(){
       var nextData = clone(getData());
-      nextData.ritual[cur] = linesToArr($("edRitual").value, DEFAULT_DATA.ritual[cur]);
-      nextData.skill[cur] = linesToArr($("edSkill").value, DEFAULT_DATA.skill[cur]);
+      nextData.ritual = linesToArr($("edRitual").value, DEFAULT_DATA.ritual);
+      nextData.skillPistol = linesToArr($("edSkillP").value, DEFAULT_DATA.skillPistol);
+      nextData.skillHandstand = linesToArr($("edSkillH").value, DEFAULT_DATA.skillHandstand);
       nextData.end[cur] = linesToArr($("edEnd").value, DEFAULT_DATA.end[cur]);
       st.customData = nextData;
 
@@ -1120,7 +1218,7 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
       '<div class="stat-box"><span class="stat-val">' + totalMins + '</span><span class="stat-lbl">Minuten gesamt</span></div>' +
       '<div class="stat-box"><span class="stat-val">' + avgFeel + '</span><span class="stat-lbl">Ø Gefühl</span></div>';
 
-    var counts = {uk:0, ok:0, gk:0};
+    var counts = {ok:0, uk:0, gk:0};
     c.forEach(function(e){ if (counts[e.t] !== undefined) counts[e.t]++; });
 
     var bar = $("distBar");
@@ -1130,7 +1228,7 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
       return;
     }
 
-    var colors = {uk:"#1f6f5c", ok:"#4a90e2", gk:"#d9822b"};
+    var colors = {ok:"#4a90e2", uk:"#1f6f5c", gk:"#d9822b"};
     ORDER.forEach(function(k){
       var pct = Math.round((counts[k] / totalCore) * 100);
       if (pct > 0) {
@@ -1143,7 +1241,7 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
     });
 
     $("distText").textContent =
-      "UK-Skill: " + counts.uk + " · OK-Skill: " + counts.ok + " · GK-Spiel: " + counts.gk +
+      "OK-Spiel: " + counts.ok + " · UK-Spiel: " + counts.uk + " · GK-Spiel: " + counts.gk +
       (st.log.length > totalCore ? " (+ " + (st.log.length - totalCore) + " Bonus)" : "");
   }
 
@@ -1191,8 +1289,8 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
       s: t === cur ? size : 0,
       g: feel,
       fmt: fmtLabel,
-      pistol: (t === cur && cur !== "ok") ? st.dayCfg.pistolWeight : "",
-      hs: (t === cur && cur !== "uk") ? st.dayCfg.hsFocus : "",
+      pistol: t === cur ? st.dayCfg.pistolWeight : "",
+      hs: t === cur ? st.dayCfg.hsFocus : "",
       custom: customSummary.join(" | "),
       n: $("note").value.trim().slice(0, 2400)
     };
@@ -1231,11 +1329,8 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
     wrap.innerHTML = "";
     var F = getF();
     var fmtName = (fmt !== null && F[fmt]) ? F[fmt][0] : "Spiel";
-    var skillHint = cur === "uk"
-      ? "Pistol (" + st.dayCfg.pistolWeight + ") 3×4/Bein"
-      : (cur === "ok" ? "Handstand / Pike" : "Skill");
     var chips = [
-      {label: "+ 3-Zeilen-Vorlage", text: "Skill: " + skillHint + "\n" + fmtName + ": \nNotiz: "},
+      {label: "+ 3-Zeilen-Vorlage", text: "Skill: Pistol (" + st.dayCfg.pistolWeight + ") / Handstand \n" + fmtName + ": \nNotiz: "},
       {label: "+ Pistol " + st.dayCfg.pistolWeight, text: "Pistol (" + st.dayCfg.pistolWeight + "): "},
       {label: "+ Handstand", text: "Handstand: "},
       {label: "+ Runden/Zeit", text: fmtName + " Ergebnis: "}
@@ -1263,9 +1358,308 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
   function isGdocConfigured(){
     return Boolean(st.gdoc && st.gdoc.url && st.gdoc.url.indexOf("https://script.google.com/") === 0);
   }
-// ... existing code ... -->
+
+  function updateGdocBadge(stateText, cls){
+    var b = $("gdocStatusBadge");
+    if (!b) return;
+    if (stateText) {
+      b.textContent = stateText;
+      b.className = "sync-pill " + (cls || "");
+      return;
+    }
+    if (isGdocConfigured()) {
+      b.textContent = "Docs: Aktiv";
+      b.className = "sync-pill ok";
+    } else {
+      b.textContent = "Docs: Aus";
+      b.className = "sync-pill";
+    }
+  }
+
+  function formatEntryDateDe(isoDate){
+    return new Date(isoDate + "T12:00:00").toLocaleDateString("de-DE", {
+      weekday: "short", day: "2-digit", month: "2-digit", year: "numeric"
+    });
+  }
+
+  function syncEntryToGoogleDocs(entry, isTest){
+    if (!isGdocConfigured()) return;
+    updateGdocBadge("Docs: Sende…", "");
+    var payload = {
+      date: formatEntryDateDe(entry.d),
+      title: TYPES[entry.t] || BONUS[entry.t] || entry.t,
+      minutes: entry.s || 0,
+      format: entry.fmt || "",
+      pistol: entry.pistol || "",
+      feel: entry.g || 0,
+      custom: entry.custom || "",
+      note: entry.n || ""
+    };
+
+    fetch(st.gdoc.url, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {"Content-Type": "text/plain;charset=utf-8"},
+      body: JSON.stringify(payload)
+    }).then(function(){
+      updateGdocBadge("Docs: Gesendet ✓", "ok");
+      if (isTest) {
+        $("gdocTestInfo").textContent = "Test-Eintrag gesendet! Prüfe dein Google Doc.";
+        toast("Test an Google Docs gesendet ✓");
+      }
+    }).catch(function(){
+      updateGdocBadge("Docs: Fehler", "err");
+      if (isTest) $("gdocTestInfo").textContent = "Fehler beim Senden. Prüfe die Web-App-URL.";
+      toast("Google Docs Sync fehlgeschlagen");
+    });
+  }
+
+  $("gdocToggleBtn").onclick = function(){
+    showGdocBox = !showGdocBox;
+    $("gdocBox").classList.toggle("hidden", !showGdocBox);
+    $("gdocUrl").value = st.gdoc.url || "";
+  };
+
+  $("gdocSaveBtn").onclick = function(){
+    var url = $("gdocUrl").value.trim();
+    st.gdoc.url = url;
+    save();
+    updateGdocBadge();
+    if (!url) {
+      $("gdocTestInfo").textContent = "Google Docs Sync deaktiviert.";
+      return;
+    }
+    if (!isGdocConfigured()) {
+      $("gdocTestInfo").textContent = "URL muss mit https://script.google.com/ beginnen.";
+      return;
+    }
+    syncEntryToGoogleDocs({
+      d: dk(new Date()),
+      t: "Verbindungstest Nordstern-App",
+      s: 0,
+      g: 0,
+      n: "Automatische Übertragung erfolgreich eingerichtet."
+    }, true);
+  };
+
+  $("gdocSyncLastBtn").onclick = function(){
+    if (!isGdocConfigured()) {
+      toast("Bitte zuerst Google Docs URL speichern");
+      return;
+    }
+    if (!st.log.length) {
+      toast("Noch kein Eintrag im Logbuch");
+      return;
+    }
+    syncEntryToGoogleDocs(st.log[st.log.length - 1], true);
+  };
+
+  /* =========================================================
+     OPTIONAL: GITHUB MARKDOWN AUTO-SYNC
+     ========================================================= */
+  function isGhConfigured(){
+    return Boolean(st.gh && st.gh.repo && st.gh.path && st.gh.token);
+  }
+
+  function updateGhBadge(stateText, cls){
+    var b = $("ghStatusBadge");
+    if (!b) return;
+    if (stateText) {
+      b.textContent = stateText;
+      b.className = "sync-pill " + (cls || "");
+      return;
+    }
+    if (isGhConfigured()) {
+      b.textContent = "GitHub: Aktiv";
+      b.className = "sync-pill ok";
+    } else {
+      b.textContent = "GitHub: Aus";
+      b.className = "sync-pill";
+    }
+  }
+
+  function b64EncodeUnicode(str){
+    return btoa(unescape(encodeURIComponent(str)));
+  }
+
+  function b64DecodeUnicode(str){
+    return decodeURIComponent(escape(atob(str.replace(/\n/g, ""))));
+  }
+
+  function entryToMarkdown(entry){
+    var title = TYPES[entry.t] || BONUS[entry.t] || entry.t;
+    var head = "### " + formatEntryDateDe(entry.d) + " – " + title + (entry.s ? " (" + entry.s + " Min.)" : "");
+    var meta = [];
+    if (entry.fmt) meta.push("Format: " + entry.fmt);
+    if (entry.pistol) meta.push("Pistol: " + entry.pistol);
+    if (entry.g) meta.push("Gefühl: " + entry.g + "/5");
+    if (entry.custom) meta.push("Anpassung: " + entry.custom);
+    var body = entry.n ? entry.n : "_Abgehakt (ohne weitere Notiz)_";
+    return head + "\n" + (meta.length ? "*" + meta.join(" · ") + "*\n\n" : "\n") + body + "\n\n---\n\n";
+  }
+
+  function pushMarkdownToGitHub(newSection, replaceAll, commitMsg, onDone){
+    if (!isGhConfigured()) return;
+    updateGhBadge("GitHub: Sende…", "");
+    var apiUrl = "https://api.github.com/repos/" + st.gh.repo + "/contents/" + st.gh.path;
+    var headers = {
+      "Authorization": "Bearer " + st.gh.token,
+      "Accept": "application/vnd.github+json",
+      "Content-Type": "application/json"
+    };
+
+    fetch(apiUrl + "?ref=" + encodeURIComponent(st.gh.branch || "main"), {headers: headers})
+      .then(function(res){
+        if (res.status === 404) return null;
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function(fileObj){
+        var existing = fileObj && fileObj.content ? b64DecodeUnicode(fileObj.content) : "# Nordstern Trainingslogbuch\n\n";
+        var updatedContent = replaceAll
+          ? ("# Nordstern Trainingslogbuch\n\n" + newSection)
+          : (existing.replace(/^# Nordstern Trainingslogbuch\s*/, "# Nordstern Trainingslogbuch\n\n" + newSection));
+        if (!replaceAll && existing.indexOf("# Nordstern Trainingslogbuch") === -1) {
+          updatedContent = "# Nordstern Trainingslogbuch\n\n" + newSection + existing;
+        }
+        var putBody = {
+          message: commitMsg || "Nordstern Logbuch Update",
+          content: b64EncodeUnicode(updatedContent),
+          branch: st.gh.branch || "main"
+        };
+        if (fileObj && fileObj.sha) putBody.sha = fileObj.sha;
+        return fetch(apiUrl, {method: "PUT", headers: headers, body: JSON.stringify(putBody)});
+      })
+      .then(function(putRes){
+        if (!putRes.ok) throw new Error("HTTP " + putRes.status);
+        updateGhBadge("GitHub: Gespeichert ✓", "ok");
+        if (onDone) onDone(null);
+      })
+      .catch(function(err){
+        updateGhBadge("GitHub: Fehler", "err");
+        if (onDone) onDone(err);
+      });
+  }
+
+  function syncEntryToGitHub(entry){
+    pushMarkdownToGitHub(entryToMarkdown(entry), false, "Logbuch: " + entry.d + " " + (TYPES[entry.t] || entry.t));
+  }
+
+  $("ghToggleBtn").onclick = function(){
+    showGhBox = !showGhBox;
+    $("ghBox").classList.toggle("hidden", !showGhBox);
+    $("ghRepo").value = st.gh.repo || "";
+    $("ghPath").value = st.gh.path || "logbuch.md";
+    $("ghBranch").value = st.gh.branch || "main";
+    $("ghToken").value = st.gh.token || "";
+  };
+
+  $("ghSaveBtn").onclick = function(){
+    st.gh.repo = $("ghRepo").value.trim();
+    st.gh.path = $("ghPath").value.trim() || "logbuch.md";
+    st.gh.branch = $("ghBranch").value.trim() || "main";
+    st.gh.token = $("ghToken").value.trim();
+    save();
+    updateGhBadge();
+    if (!isGhConfigured()) {
+      $("ghTestInfo").textContent = "Bitte Repo, Dateipfad und Token ausfüllen.";
+      return;
+    }
+    $("ghTestInfo").textContent = "Teste Verbindung…";
+    fetch("https://api.github.com/repos/" + st.gh.repo, {
+      headers: {"Authorization": "Bearer " + st.gh.token, "Accept": "application/vnd.github+json"}
+    }).then(function(r){
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      $("ghTestInfo").textContent = "Verbindung zu " + st.gh.repo + " erfolgreich!";
+      toast("GitHub verbunden ✓");
+    }).catch(function(e){
+      $("ghTestInfo").textContent = "Fehler (" + e.message + "). Prüfe Repo-Name und Token-Rechte.";
+    });
+  };
+
+  $("ghSyncAllBtn").onclick = function(){
+    if (!isGhConfigured()) {
+      toast("Bitte zuerst GitHub-Verbindung speichern");
+      return;
+    }
+    var md = st.log.slice().reverse().map(entryToMarkdown).join("");
+    pushMarkdownToGitHub(md, true, "Komplettes Nordstern-Logbuch synchronisiert", function(err){
+      if (err) toast("GitHub-Sync fehlgeschlagen");
+      else toast("Komplettes Logbuch übertragen ✓");
+    });
+  };
+
+  /* Verlauf anzeigen */
+  function hist(){
+    var h = $("hist");
+    h.innerHTML = "";
+    var l = st.log.slice(-10).reverse();
+    if (!l.length) {
+      h.innerHTML = '<p class="sub">Noch keine Einträge.</p>';
+      return;
+    }
+    l.forEach(function(e){
+      var dt = new Date(e.d + "T12:00:00").toLocaleDateString("de-DE", {weekday:"short", day:"numeric", month:"numeric"});
+      var name = TYPES[e.t] || BONUS[e.t] || e.t;
+      var metaParts = [];
+      if (e.s) metaParts.push(e.s + " Min.");
+      if (e.fmt) metaParts.push(e.fmt);
+      if (e.pistol) metaParts.push(e.pistol);
+      if (e.g) metaParts.push("Gefühl " + e.g + "/5");
+
+      var div = document.createElement("div");
+      div.className = "log";
+      var a = document.createElement("div");
+      var b = document.createElement("b");
+      b.textContent = name;
+      a.appendChild(b);
+      if (e.n) {
+        a.appendChild(document.createElement("br"));
+        var s = document.createElement("small");
+        s.style.whiteSpace = "pre-line";
+        s.textContent = e.n;
+        a.appendChild(s);
+      }
+      var c = document.createElement("small");
+      c.style.textAlign = "right";
+      c.style.whiteSpace = "pre-line";
+      c.textContent = dt + (metaParts.length ? "\n" + metaParts.join(" · ") : "");
+      div.appendChild(a);
+      div.appendChild(c);
+      h.appendChild(div);
+    });
+  }
+
+  /* Haupt-Render-Funktion */
+  function draw(){
+    $("date").textContent = new Date().toLocaleDateString("de-DE", {weekday:"long", day:"numeric", month:"long"});
+    var ws = weekStart();
+    var n = core().filter(function(e){ return e.d >= ws; }).length;
+    var dots = $("dots");
+    dots.innerHTML = "";
+    for (var i = 0; i < Math.max(3, n); i++) {
+      var s = document.createElement("div");
+      s.className = "dot" + (i < n ? " on" : "");
+      dots.appendChild(s);
+    }
+    $("wk").textContent = n >= 3
+      ? "Wochenziel erreicht (" + n + " Kerneinheiten). Alles weitere ist Bonus."
+      : n + " von 3 Kerneinheiten";
+
+    var streak = calcWeekStreak();
+    $("streakBadge").textContent = streak > 0 ? (streak + (streak === 1 ? " Woche Serie" : " Wochen Serie")) : "";
+
     $("next").textContent = TYPES[cur];
-    $("nextsub").textContent = (cur === nextType() ? "Nächste in der Rotation (UK → OK → GK)" : "Von dir gewählt");
+    $("nextsub").textContent = cur === nextType() ? "Nächste in der Rotation (OK → UK → GK)" : "Von dir gewählt";
+
+    var consec = consecutiveCoreDays();
+    var ruleEl = $("streakRuleBanner");
+    if (consec >= 3) {
+      ruleEl.classList.remove("hidden");
+      ruleEl.innerHTML = "<b>3 Tage in Folge geschafft:</b> Laut Plan folgt jetzt 1 Tag frei oder nur Flow &amp; Mobilität (Trail &amp; Bouldern erst danach).";
+    } else {
+      ruleEl.classList.add("hidden");
+    }
 
     var t = $("types");
     t.innerHTML = "";
@@ -1278,11 +1672,33 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
       }));
     });
 
+    /* Ampel vor dem Ritual */
+    var ampWrap = $("ampel");
+    ampWrap.innerHTML = "";
+    [
+      {id:"green",  title:"4–5 Gut",      sub:"Wie geplant",  rec:30},
+      {id:"yellow", title:"3 Mittel",     sub:"Spiel 5 Min.", rec:20},
+      {id:"red",    title:"1–2 / Zwickt", sub:"Mini 10 Min.", rec:10}
+    ].forEach(function(a){
+      var b = document.createElement("button");
+      b.className = (ampel === a.id ? "sel" : "");
+      b.innerHTML = '<span>' + a.title + '</span><small>' + a.sub + '</small>';
+      b.onclick = function(){
+        ampel = a.id;
+        size = a.rec;
+        if (timer.mode === "skill" || timer.mode === "emom" || timer.mode === "amrap" || timer.mode === "tabata") {
+          setTimerMode(timer.mode);
+        }
+        draw();
+      };
+      ampWrap.appendChild(b);
+    });
+
     var sz = $("sizes");
     sz.innerHTML = "";
     var sizeHints = {
-      10: "Mini-Version: Ritual (5 Min.) + Skill (5 Min.). Zählt als volle Einheit.",
-      15: "Ritual (5 Min.) + voller Skill-Block (10 Min.).",
+      10: "Mini-Version: Ritual (5 Min.) + Skill (5 Min., je 2–3 Min./Skill). Zählt als volle Einheit.",
+      15: "Ritual (5 Min.) + voller Skill-Block (10 Min.). Bei wenig Zeit besser als 20 Min.!",
       20: "Ritual (5 Min.) + voller Skill-Block (10 Min.) + halber Spiel-Block (5 Min.).",
       30: "Volles Nordstern-Gerüst: Ritual (5) + Skill (10) + Spiel (10) + Abschluss (5)."
     };
@@ -1302,7 +1718,96 @@ textarea.log-area{min-height:210px;font-size:16px;padding:13px;line-height:1.55}
     renderNoteChips();
     updateGdocBadge();
     updateGhBadge();
-// ... existing code ... -->
+
+    var fe = $("feel");
+    fe.innerHTML = "";
+    for (var f = 1; f <= 5; f++) {
+      (function(f){
+        fe.appendChild(btn(String(f), f === feel ? "sel" : "", function(){
+          feel = (feel === f) ? 0 : f;
+          draw();
+        }));
+      })(f);
+    }
+
+    bonus();
+    renderStats();
+    hist();
+  }
+
+  /* Abschluss, Undo & JSON-Backup */
+  $("done").onclick = function(){ add(cur, false); };
+
+  var pendingAction = null;
+  function askConfirm(msg, fn){
+    pendingAction = fn;
+    $("confirmMsg").textContent = msg;
+    $("confirmRow").classList.remove("hidden");
+  }
+  $("confirmNo").onclick = function(){
+    pendingAction = null;
+    $("confirmRow").classList.add("hidden");
+  };
+  $("confirmYes").onclick = function(){
+    $("confirmRow").classList.add("hidden");
+    if (pendingAction) pendingAction();
+    pendingAction = null;
+  };
+
+  $("undo").onclick = function(){
+    if (!st.log.length) return;
+    var last = st.log[st.log.length - 1];
+    var label = TYPES[last.t] || BONUS[last.t] || last.t;
+    askConfirm("Letzten Eintrag („" + label + "“) wirklich löschen?", function(){
+      st.log.pop();
+      save();
+      cur = nextType();
+      toast("Eintrag gelöscht");
+      draw();
+    });
+  };
+
+  $("exportBtn").onclick = function(){
+    var blob = new Blob([JSON.stringify(st, null, 2)], {type:"application/json"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "nordstern-backup-" + dk(new Date()) + ".json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast("Backup heruntergeladen");
+  };
+
+  $("importBtn").onclick = function(){ $("importFile").click(); };
+  $("importFile").onchange = function(ev){
+    var file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(e){
+      try {
+        var parsed = JSON.parse(e.target.result);
+        if (!parsed || !Array.isArray(parsed.log)) throw new Error("Ungültiges Format");
+        st.log = parsed.log;
+        if (parsed.customData && Array.isArray(parsed.customData.ritual)) st.customData = parsed.customData;
+        if (parsed.customF && Array.isArray(parsed.customF)) st.customF = parsed.customF;
+        if (parsed.theme) st.theme = parsed.theme;
+        if (parsed.gdoc) st.gdoc = parsed.gdoc;
+        if (parsed.gh) st.gh = parsed.gh;
+        save();
+        applyTheme();
+        cur = nextType();
+        draw();
+        toast("Backup erfolgreich importiert (" + st.log.length + " Einträge)");
+      } catch (err) {
+        toast("Fehler: Ungültige Backup-Datei");
+      }
+      ev.target.value = "";
+    };
+    reader.readAsText(file);
+  };
+
   /* Initialisierung */
   if (st.draftNote && !$("note").value) {
     $("note").value = st.draftNote;
